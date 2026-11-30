@@ -18,6 +18,8 @@
     vaapiDriver = "intel-media-driver";
   };
 
+  boot.kernelParams = [ "usbcore.autosuspend=-1" ];
+
   systemd.services.laptop-battery-thresholds = {
     description = "Set charge limit on battery";
     wantedBy = [ "multi-user.target" ];
