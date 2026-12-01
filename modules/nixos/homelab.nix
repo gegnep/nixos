@@ -13,7 +13,7 @@ in
       nix.settings = {
         fallback = true;
         connect-timeout = 5;
-        substituters = [ "http://homelab:5000" ];
+        substituters = [ "http://homelab:5000?priority=10" ];
         trusted-public-keys = [ "homelab-1:bmZMt7No1oGvTUNlBBm6OTeD17vRGTN1K6TNyNkSUWI=" ];
       };
     })
