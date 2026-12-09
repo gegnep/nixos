@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  profilePath = "~/.nix-profile";
+  profilePath = "/etc/profiles/per-user/pengeg";
   homePath = "/home/pengeg";
 in
 {
@@ -21,7 +21,9 @@ in
     #musescore # broken build
 
     # Utilities
-    klick
+    (pkgs.writeShellScriptBin "klick" ''
+      exec ${pkgs.pipewire.jack}/bin/pw-jack ${pkgs.klick}/bin/klick "$@"
+    '')
     easyeffects
     qpwgraph
     alsa-scarlett-gui

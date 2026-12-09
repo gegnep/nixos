@@ -52,13 +52,11 @@
       spaceRouting.defaultExternalRoute = "most-recent-space";
       spaces = {
         personal = {
-          id = "e61c3aae-c7ce-4f3a-84fd-8394552a339e";
           position = 0;
           container = 1;
           icon = "🎧";
         };
         work = {
-          id = "b8e7d76f-bfef-44d1-be0f-b47662dcd256";
           position = 1;
           container = 2;
           icon = "💼";

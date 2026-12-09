@@ -19,7 +19,6 @@
       enable = true;
       support32Bit = true;
     };
-    jack.enable = true;
     extraConfig.pipewire-pulse."99-steam-libaudio" = {
       "pulse.rules" = [
         {
