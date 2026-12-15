@@ -201,6 +201,7 @@ in
     llm.opencode2-desktop
     pkgs.sqlite
     kiro-sandboxed
+    pkgs.kiro
 
     llm.tuicr
     pkgs.ripwire
