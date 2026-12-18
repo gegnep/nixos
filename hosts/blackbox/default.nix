@@ -48,6 +48,7 @@
     };
     features = {
       gaming = true;
+      vr = true;
       streaming = true;
       audioProduction = true;
     };

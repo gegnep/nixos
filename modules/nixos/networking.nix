@@ -9,7 +9,7 @@ in
       "1.0.0.1"
     ];
     search = [ "ermine-gentoo.ts.net" ];
-    networkmanager.enable = isLaptop;
+    networkmanager.enable = isLaptop || config.mySystem.features.vr;
     firewall = {
       enable = true;
       checkReversePath = "loose";

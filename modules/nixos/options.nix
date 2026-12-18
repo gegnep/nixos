@@ -94,6 +94,7 @@
 
     features = {
       gaming = lib.mkEnableOption "Steam, gamescope, Proton, etc.";
+      vr = lib.mkEnableOption "Steam Frame / SteamVR streaming host";
       streaming = lib.mkEnableOption "OBS + v4l2loopback";
       audioProduction = lib.mkEnableOption "Bitwig, yabridge, etc.";
     };

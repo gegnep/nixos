@@ -21,7 +21,11 @@
 
   programs.steam = {
     enable = true;
-    package = pkgs.steamWithMillennium;
+    package = pkgs.steamWithMillennium.override {
+      # -pipewire: Wayland capture for Remote Play / Frame streaming
+      # -vrlinkforceenable: broadcast VR Link, otherwise the Frame can fall back to 2D
+      extraArgs = lib.optionalString config.mySystem.features.vr "-pipewire -vrlinkforceenable";
+    };
     extraCompatPackages = lib.optionals config.mySystem.features.gaming (
       with pkgs;
       [

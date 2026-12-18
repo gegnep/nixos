@@ -16,6 +16,7 @@
     ./restic.nix
     ./secrets.nix
     ./users.nix
+    ./vr.nix
 
     ./wm/niri.nix
   ];
