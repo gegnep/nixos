@@ -25,6 +25,10 @@
       # -pipewire: Wayland capture for Remote Play / Frame streaming
       # -vrlinkforceenable: broadcast VR Link, otherwise the Frame can fall back to 2D
       extraArgs = lib.optionalString config.mySystem.features.vr "-pipewire -vrlinkforceenable";
+      # niri exports QT_QPA_PLATFORM=wayland session-wide. SteamVR's bundled Qt5
+      # can't start on Wayland, so vrmonitor aborts in createPlatformIntegration.
+      extraEnv = lib.optionalAttrs config.mySystem.features.vr { QT_QPA_PLATFORM = "xcb"; };
+
     };
     extraCompatPackages = lib.optionals config.mySystem.features.gaming (
       with pkgs;
