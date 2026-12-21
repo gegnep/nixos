@@ -200,6 +200,8 @@ in
     opencode-sandboxed
     llm.opencode2-desktop
     pkgs.sqlite
+    llm.antigravity-hub
+    llm.antigravity-cli
     kiro-sandboxed
     pkgs.kiro
 
@@ -219,6 +221,9 @@ in
     ".claude-work/models.md".source = link "claude-work/models.md";
     ".claude-work/agents".source = link "claude-work/agents";
     ".claude-work/skills".source = link "claude/skills";
+    # antigravity (shared by antigravity-hub and agy)
+    ".gemini/config/AGENTS.md".source = link "antigravity/AGENTS.md";
+    ".gemini/config/skills".source = link "claude/skills";
   };
 
   xdg.configFile = {
@@ -239,14 +244,17 @@ in
     startupNotify = true;
   };
 
-  # settings.json is the one linked file Claude Code writes (plugin
-  # marketplaces, permission edits). Its atomic save follows one symlink hop
-  # and writes a temp file next to the target; through mkOutOfStoreSymlink
-  # that hop lands in the store and fails with EROFS. Link it directly.
   home.activation.claudeSettingsLinks = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    run mkdir -p $VERBOSE_ARG "${config.home.homeDirectory}/.claude-personal" "${config.home.homeDirectory}/.claude-work"
+    run mkdir -p $VERBOSE_ARG \
+      "${config.home.homeDirectory}/.claude-personal" \
+      "${config.home.homeDirectory}/.claude-work" \
+      "${config.home.homeDirectory}/.gemini/config" \
+      "${config.home.homeDirectory}/.gemini/antigravity-cli"
     run ln -sfn "${harness}/claude/settings.json" "${config.home.homeDirectory}/.claude-personal/settings.json"
     run ln -sfn "${harness}/claude-work/settings.json" "${config.home.homeDirectory}/.claude-work/settings.json"
+    run ln -sfn "${harness}/antigravity/mcp_config.json" "${config.home.homeDirectory}/.gemini/config/mcp_config.json"
+    run ln -sfn "${harness}/antigravity/hooks.json" "${config.home.homeDirectory}/.gemini/config/hooks.json"
+    run ln -sfn "${harness}/antigravity/settings.json" "${config.home.homeDirectory}/.gemini/antigravity-cli/settings.json"
   '';
 
   xdg.configFile."tuicr/config.toml".text = ''
