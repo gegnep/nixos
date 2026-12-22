@@ -25,7 +25,6 @@
         shiftwidth = 2;
         softtabstop = 2;
         expandtab = true;
-        smartindent = true;
         wrap = false;
         termguicolors = true;
         signcolumn = "yes";
@@ -59,13 +58,18 @@
       };
 
       # ── Treesitter ──
-      treesitter.enable = true;
+      treesitter = {
+        enable = true;
+        indent.excludes = [ "python" ];
+      };
 
       # ── LSP ──
       lsp.enable = true;
 
       # ── Languages ──
       languages = {
+        enableTreesitter = true;
+
         nix = {
           enable = true;
           format = {
@@ -83,7 +87,20 @@
         };
         html.enable = true;
         css.enable = true;
-        python.enable = true;
+        python = {
+          enable = true;
+          lsp = {
+            enable = true;
+            servers = [
+              "basedpyright"
+              "ruff"
+            ];
+          };
+          format = {
+            enable = true;
+            type = [ "ruff" ];
+          };
+        };
         rust.enable = true;
         clang.enable = true;
       };
