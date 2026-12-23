@@ -224,6 +224,7 @@ in
     # antigravity (shared by antigravity-hub and agy)
     ".gemini/config/AGENTS.md".source = link "antigravity/AGENTS.md";
     ".gemini/config/skills".source = link "claude/skills";
+    ".gemini/config/plugins".source = link "antigravity/plugins";
   };
 
   xdg.configFile = {
